@@ -1,3 +1,68 @@
-# WebSocket Learning
+# Currency WebSocket Client Server
 
-The WebSocketGraphApp application (hereinafter referred to as GraphApp) sends generated currency data via a websocket to the WebSocketAverageApp application (hereinafter referred to as AverageApp). AverageApp stores the history of received currency data and sends the average value of this history for all currencies. GraphApp receives the average value and draws a currency chart. Both applications are simultaneously each other's websocket server and client.
+Учебный проект для изучения работы с **WebSocket** и двустороннего взаимодействия между клиентом и сервером.
+
+## О проекте
+
+Проект состоит из двух приложений:
+
+* **WebSocketGraphApp (GraphApp)** - генерирует данные о курсах валют, отправляет их через WebSocket и отображает полученные средние значения в виде графика.
+* **WebSocketAverageApp (AverageApp)** - принимает данные о курсах валют, хранит историю полученных значений и рассчитывает среднее значение для каждой валюты.
+
+Оба приложения одновременно работают как **WebSocket Server** и **WebSocket Client**, что позволяет реализовать двусторонний обмен данными.
+
+## Схема работы
+
+```
+WebSocketGraphApp
+        |
+        |  Currency data
+        ↓
+WebSocketAverageApp
+        |
+        |  Average values
+        ↓
+WebSocketGraphApp
+```
+
+1. GraphApp генерирует данные о курсах валют.
+2. Данные отправляются в AverageApp через WebSocket.
+3. AverageApp сохраняет историю значений.
+4. AverageApp рассчитывает средний курс валют.
+5. Средние значения отправляются обратно в GraphApp.
+6. GraphApp строит график изменения валют.
+
+## Используемые технологии
+
+* **C#**
+* **.NET**
+* **WebSocket**
+* **Client/Server communication**
+* **Data processing**
+* **Chart visualization**
+
+## Реализовано
+
+* обмен данными в реальном времени через WebSocket;
+* двусторонняя связь между приложениями;
+* генерация тестовых данных валют;
+* хранение истории полученных значений;
+* расчёт средних значений;
+* построение графика изменения курса.
+
+## Запуск проекта
+
+1. Открыть solution в Visual Studio.
+2. Запустить оба приложения:
+
+   * `WebSocketGraphApp`
+   * `WebSocketAverageApp`
+3. После запуска приложения начинают обмениваться данными через WebSocket.
+
+## Назначение проекта
+
+Проект создан в учебных целях для изучения принципов работы WebSocket-соединений, архитектуры клиент-серверного взаимодействия и передачи данных в реальном времени.
+
+## Автор
+
+Учебный проект для практики работы с сетевым взаимодействием на C#.
